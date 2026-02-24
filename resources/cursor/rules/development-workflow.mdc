@@ -27,7 +27,7 @@ The plan is generated, the user reviews and approves it, then execution begins.
 
 Once approved, execution follows a continuous cycle within each phase:
 Read STM → Read LTM → Execute task → Update STM → Repeat.
-Pauses between phases for user approval. Stops immediately on errors. **Completion includes an automatic commit** (message from plan) before LTM/STM are removed; see execute-plan skill.
+Pauses between phases for user approval. Stops immediately on errors. **Completion includes an automatic commit** (message from plan) before LTM/STM are removed; see execute-plan skill. Completion cleanup also runs the workflow-diagram skill just before commit so the diagram is updated and included in the same commit.
 
 ## Rules of Engagement
 

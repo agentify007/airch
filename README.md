@@ -201,4 +201,6 @@ The core workflow (generate plan → review → execute → verify) works with a
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
+
+For contributing, code of conduct, and security, see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).

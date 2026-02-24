@@ -159,14 +159,15 @@ When a parallel batch is in progress, list multiple step IDs (e.g. "Steps 2.1, 2
 **Only after the pre-completion gate passes**, when **all steps are complete** (no more steps in the plan):
 
 1. Report the final completion status to the user.
-2. **Commit the completed work** (so changes are not left uncommitted):
+2. **Refresh workflow diagram:** Run the workflow-diagram skill: produce or update the project's workflow/architecture diagram so it reflects the completed plan (see workflow-diagram skill). This runs **just before** the commit so the commit includes the refreshed diagram. If diagram refresh fails (e.g. write error), report to the user but do not block; proceed to commit and cleanup.
+3. **Commit the completed work** (so changes are not left uncommitted):
    - Read `implementation_plan.md` to get **Source** (Reference) and **Scope**.
    - Build a commit message: e.g. `feat: complete implementation — [first Scope bullet]` or, if Reference is a ticket/issue, `chore(plan): complete [Reference]`.
    - Run `git add -A` (or `git add .`), then `git commit -m "<message>"`.
    - If the project is **not a git repo** or **git commit fails**: report the issue to the user, then still proceed to delete LTM and STM so cleanup completes. Do not block cleanup on commit success.
    - **Note:** When the pre-completion gate is in effect (see execute-plan skill), commit and cleanup run only after the gate (project test + lint) passes.
-3. **Delete** `implementation_plan.md`.
-4. **Delete** `implementation_state.md`.
+4. **Delete** `implementation_plan.md`.
+5. **Delete** `implementation_state.md`.
 
 This removes the plan and state files so the project is clean. The user can run `/generate-plan` again for a new task.
 

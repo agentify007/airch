@@ -10,8 +10,8 @@ When invoked:
 
 1. Read `implementation_plan.md` to get **Source** (Reference) and **Scope**.
 2. Build the commit message using the **commit-on-complete** skill convention:
-   - Prefer: `feat: complete implementation — [first Scope bullet]`
-   - Or: `chore(plan): complete [Reference]` when Reference is a ticket/issue.
+   - Prefer: `feat: [first Scope bullet]`
+   - Or: `chore(plan): [Reference]` when Reference is a ticket/issue.
 3. Run `git add -A` (or `git add .`), then `git commit -m "<message>"`.
 4. If not in a git repo or commit fails, report the issue to the user and stop.
 

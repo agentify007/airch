@@ -19,8 +19,8 @@ Commit all current changes with a message derived from the implementation plan (
 
 1. **Read the plan** — Open `implementation_plan.md` and read **Source** (Reference) and **Scope**.
 2. **Build the commit message** using the same convention as execute-plan:
-   - Prefer: `feat: complete implementation — [first Scope bullet]`
-   - If Reference is a ticket or issue: `chore(plan): complete [Reference]`
+   - Prefer: `feat: [first Scope bullet]`
+   - If Reference is a ticket or issue: `chore(plan): [Reference]`
    - Keep the message concise (single line).
 3. **Stage and commit:**
    - `git add -A` (or `git add .`)
@@ -29,8 +29,8 @@ Commit all current changes with a message derived from the implementation plan (
 
 ## Message Format
 
-- **Scope-based:** `feat: complete implementation — [first Scope bullet]`
-- **Reference-based:** `chore(plan): complete [Reference]` (e.g. ticket key, issue URL, or "direct input")
+- **Scope-based:** `feat: [first Scope bullet]`
+- **Reference-based:** `chore(plan): [Reference]` (e.g. ticket key, issue URL, or "direct input")
 
 Use the format that best fits the plan's Source and Scope.
 
