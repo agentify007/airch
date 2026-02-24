@@ -132,6 +132,7 @@ airch/
 │   │   ├── test-driven-development/SKILL.md
 │   │   ├── systematic-debugging/SKILL.md
 │   │   ├── writing-skills/SKILL.md
+│   │   ├── ui-ux-pro-max/SKILL.md
 │   │   ├── github/SKILL.md
 │   │   ├── gh-issues/SKILL.md
 │   │   ├── coding-agent/SKILL.md
@@ -175,8 +176,8 @@ airch/
 │  • generate-plan, execute-plan — core workflow     │
 │  • brainstorming, commit-on-complete, workflow-     │
 │    diagram, verification-before-completion, TDD,    │
-│    systematic-debugging, writing-skills, github,    │
-│    gh-issues, coding-agent, skill-creator, etc.     │
+│    systematic-debugging, writing-skills, ui-ux-     │
+│    pro-max, github, gh-issues, coding-agent, etc.   │
 ├─────────────────────────────────────────────────────┤
 │  Subagents (delegated, isolated context)            │
 │  • verifier — validates work against plan criteria  │

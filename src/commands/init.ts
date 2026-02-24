@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import chalk from 'chalk';
 import { ConfigManager } from '../config/config-manager.js';
 import { detectProjectType, type ProjectType } from '../config/project-type.js';
+import { detectUiStack, mapToSkillStack } from '../config/ui-stack.js';
 import { getWorkspaceRoot, AIRCH_WORKSPACE_SUBDIR } from '../config/workspace-resolver.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -60,6 +61,23 @@ function copyCursorBundle(targetDir: string, projectType: ProjectType): void {
   }
 }
 
+function writeUiStackRule(cursorDir: string, skillStack: string): void {
+  const rulesDir = path.join(cursorDir, 'rules');
+  fs.mkdirSync(rulesDir, { recursive: true });
+  const content = `---
+description: UI stack for ui-ux-pro-max skill (project-specific)
+alwaysApply: true
+---
+
+# UI Stack
+
+When using the **ui-ux-pro-max** skill, use the **${skillStack}** stack by default for this project.
+
+- Stack: \`${skillStack}\`
+`;
+  fs.writeFileSync(path.join(rulesDir, 'ui-stack.mdc'), content, 'utf-8');
+}
+
 function question(rl: readline.Interface, prompt: string, defaultValue: string): Promise<string> {
   const fullPrompt = defaultValue ? `${prompt} (${defaultValue}): ` : `${prompt}: `;
   return new Promise((resolve) => {
@@ -82,7 +100,7 @@ function runInit(targetPath: string, projectName: string): void {
     console.log(chalk.yellow('  ⚠ .airch/config.yaml already exists; overwriting.\n'));
   }
 
-  config.init(projectName);
+  config.init(projectName, existing?.uiStack);
   console.log(chalk.green('  ✓ Created .airch/config.yaml'));
 
   copyTemplates(workspaceRoot);
@@ -90,6 +108,17 @@ function runInit(targetPath: string, projectName: string): void {
 
   const projectType = detectProjectType(targetPath);
   copyCursorBundle(workspaceRoot, projectType);
+
+  const cursorDir = path.join(workspaceRoot, '.cursor');
+  const uiStackFromConfig = config.load()?.uiStack;
+  const uiStackDetected = detectUiStack(workspaceRoot);
+  const uiStackRaw = uiStackFromConfig ?? uiStackDetected ?? null;
+  if (uiStackRaw !== null) {
+    const skillStack = mapToSkillStack(uiStackRaw);
+    writeUiStackRule(cursorDir, skillStack);
+    console.log(chalk.green('  ✓ Wrote .cursor/rules/ui-stack.mdc (UI stack: ' + skillStack + ')'));
+  }
+
   console.log(chalk.green('  ✓ Copied .cursor/* (stack: ' + (projectType === 'unknown' ? 'none detected' : projectType) + ')'));
   console.log('');
 }

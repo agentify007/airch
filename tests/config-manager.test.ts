@@ -37,4 +37,32 @@ describe('ConfigManager', () => {
     const cm = new ConfigManager(tmpDir);
     expect(cm.load()).toBeNull();
   });
+
+  it('load returns uiStack when present in config', () => {
+    fs.mkdirSync(path.join(tmpDir, '.airch'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, '.airch', 'config.yaml'),
+      'projectName: MyApp\nuiStack: tailwind\n',
+      'utf-8'
+    );
+    const cm = new ConfigManager(tmpDir);
+    const loaded = cm.load();
+    expect(loaded).not.toBeNull();
+    expect(loaded?.uiStack).toBe('tailwind');
+  });
+
+  it('init preserves existing uiStack when re-initing', () => {
+    fs.mkdirSync(path.join(tmpDir, '.airch'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, '.airch', 'config.yaml'),
+      'projectName: OldName\nuiStack: react\n',
+      'utf-8'
+    );
+    const cm = new ConfigManager(tmpDir);
+    const existing = cm.load();
+    cm.init('NewName', existing?.uiStack);
+    const loaded = cm.load();
+    expect(loaded?.projectName).toBe('NewName');
+    expect(loaded?.uiStack).toBe('react');
+  });
 });

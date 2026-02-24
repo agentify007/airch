@@ -135,6 +135,22 @@ This document describes how to use each skill available in the airch project. Sk
 
 ---
 
+### ui-ux-pro-max
+
+**When to use:** UI/UX design, review, or implementation (design, build, create, implement, review, fix, improve UI/UX code). Projects: website, landing page, dashboard, e-commerce, SaaS, portfolio, blog. Elements: button, modal, navbar, card, form, chart. Styles: glassmorphism, minimalism, dark mode, responsive, etc.
+
+**How to use:**
+
+1. **No Python or CLI required.** Use the skill as a reference: apply its rule categories (Accessibility → Touch & Interaction → … → Charts), the Quick Reference rules, and the Common Rules for Professional UI. Use the Pre-Delivery Checklist before delivering UI code.
+2. **Project-specific stack:** In an airch project, read `.cursor/rules/ui-stack.mdc` if present. If it specifies a stack (e.g. `html-tailwind`), use that stack’s guidance from the skill. For Symfony or Laravel with Tailwind, use the **html-tailwind** (Tailwind-focused) sections. If no ui-stack file exists, default to `html-tailwind` for web.
+3. **Available stacks** in the skill: html-tailwind (default for web), react, nextjs, vue, svelte, shadcn, etc. Match the row to the project’s UI stack.
+
+For an optional design-system CLI (Python), see [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
+
+**See:** `.cursor/skills/ui-ux-pro-max/SKILL.md`
+
+---
+
 ## OpenClaw-derived skills
 
 These skills were adapted from [OpenClaw](https://github.com/openclaw/openclaw/tree/main/skills). Use them as described; adapt paths and tools (e.g. `gh` instead of OpenClaw-specific APIs) where noted.
@@ -254,6 +270,7 @@ In Cursor you typically run **one issue at a time**: use generate-plan with the 
 | **test-driven-development** | Red-green-refactor for features/bugfixes             | None                                     |
 | **systematic-debugging**     | Root cause before fixes                              | None                                     |
 | **writing-skills**           | Create/edit skills; verify before deploy             | None                                     |
+| **ui-ux-pro-max**           | UI/UX design intelligence (reference-only; stack via ui-stack.mdc) | No Python/CLI required; optional upstream CLI |
 | **github**                   | PRs, issues, CI, issue body for plans                | `gh` installed and authenticated         |
 | **gh-issues**                | Workflow: issues → fix → PR → reviews                 | `gh`; adapt to one issue per run         |
 | **coding-agent**             | Scoping, delegation, PR review safety                 | None                                     |

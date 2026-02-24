@@ -66,6 +66,24 @@ describe('init command', () => {
     expect(projectStack).toContain('Node.js');
   });
 
+  it('writes .cursor/rules/ui-stack.mdc when Tailwind detected in package.json', () => {
+    fs.writeFileSync(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({ name: 'my-app', devDependencies: { tailwindcss: '^3.0.0' } }, null, 2),
+      'utf-8'
+    );
+    execSync(`node "${binPath}" init "${tmpDir}" --name MyApp`, {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+
+    const uiStackPath = path.join(tmpDir, '.cursor', 'rules', 'ui-stack.mdc');
+    expect(fs.existsSync(uiStackPath)).toBe(true);
+    const content = fs.readFileSync(uiStackPath, 'utf-8');
+    expect(content).toContain('html-tailwind');
+    expect(content).toContain('ui-ux-pro-max');
+  });
+
   it('when run inside airch repo, creates everything in airch-workspace/', () => {
     const fakeAirchRoot = fs.mkdtempSync(path.join(process.cwd(), 'tmp-airch-repo-'));
     try {
