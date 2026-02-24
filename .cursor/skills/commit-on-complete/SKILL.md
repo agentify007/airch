@@ -15,6 +15,17 @@ Commit all current changes with a message derived from the implementation plan (
 
 **Note:** When using execute-plan, you do not need to invoke this skill — completion cleanup includes the commit step.
 
+## When to Present Options
+
+When the user has **not** explicitly asked to "commit the plan" and implementation is complete with tests/lint passing, you may present options before acting:
+
+1. **Commit with plan-derived message** — Current default: stage and commit with message from plan (Scope or Reference).
+2. **Push and create PR** — If applicable: push branch, then create a pull request (e.g. via `gh pr create` or the project’s workflow).
+3. **Keep as-is** — No commit now; user will handle integration later.
+4. **Discard/cleanup** — User wants to abandon or reset the work; confirm before any destructive action.
+
+After the user chooses, execute that option. Adapt to single-branch flow (no worktree cleanup). When the user says "commit the plan" or execute-plan runs completion cleanup, proceed with commit as in **What to Do** below; no need to present options.
+
 ## What to Do
 
 1. **Read the plan** — Open `implementation_plan.md` and read **Source** (Reference) and **Scope**.

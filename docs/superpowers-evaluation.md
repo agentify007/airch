@@ -131,13 +131,10 @@ Skills recommended for integration into airch, in order, with adaptation notes:
 
 ## Integrated skills (Phase 3)
 
-The following superpowers skills were integrated into airch and where they live:
+The following superpowers skills are integrated into airch and where they live:
 
 - **verification-before-completion** — `.cursor/skills/verification-before-completion/SKILL.md`. Adapted with one sentence linking to execute-plan pre-completion gate and verifier agent; iron law and gate function unchanged.
-- **systematic-debugging** — `.cursor/skills/systematic-debugging/SKILL.md`, plus supporting docs: `root-cause-tracing.md`, `defense-in-depth.md`, `condition-based-waiting.md`. Adapted: "superpowers:" refs replaced with test-runner / verification-before-completion and optional test-driven-development.
-
-### Optional next steps (future work)
-
-- **test-driven-development** — Add as `.cursor/skills/test-driven-development/SKILL.md`; align with generate-plan verify steps and test-runner.
-- **writing-skills** — Add or merge with skill-creator; emphasize verify-before-deploy and anatomy.
-- **finishing-a-development-branch** — Merge ideas into commit-on-complete (verify → present options → execute) or a short "finish" section in execute-plan.
+- **systematic-debugging** — `.cursor/skills/systematic-debugging/SKILL.md`, plus supporting docs: `root-cause-tracing.md`, `defense-in-depth.md`, `condition-based-waiting.md`. Adapted: refs point to test-runner, verification-before-completion, and test-driven-development (airch skills).
+- **test-driven-development** — `.cursor/skills/test-driven-development/SKILL.md` (and `testing-anti-patterns.md`). Adapted to generate-plan Verify steps and test-runner; no superpowers refs.
+- **writing-skills** — `.cursor/skills/writing-skills/SKILL.md`. Complements skill-creator; verify-before-deploy and anatomy; airch cross-refs only (test-driven-development, verification-before-completion, skill-creator).
+- **finishing-a-development-branch** — Ideas merged into commit-on-complete and execute-plan: verify tests, present options (commit, push/PR, keep as-is, discard), then execute choice. Single-branch flow; no separate skill file.

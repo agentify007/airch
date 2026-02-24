@@ -154,6 +154,8 @@ When a parallel batch is in progress, list multiple step IDs (e.g. "Steps 2.1, 2
 3. **If the project has no lint command,** only the test command is required. If the project has neither test nor lint, proceed to completion cleanup (report → commit → delete).
 4. **Only when the gate passes** (test and lint both pass, or only test/lint exists and passes) proceed to **Completion Cleanup** below.
 
+When all steps are complete and the gate passes, you may (where appropriate) present the user with options per the commit-on-complete skill—commit with plan-derived message, push and create PR, keep as-is, or discard—then proceed with the chosen action. This is optional enrichment; the default remains: report → workflow-diagram → commit → delete LTM/STM.
+
 ## Completion Cleanup
 
 **Only after the pre-completion gate passes**, when **all steps are complete** (no more steps in the plan):

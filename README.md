@@ -34,8 +34,6 @@ airch init [path]          # or give a path
 airch init --workspace <path> --name <name>
 ```
 
-**Onboard / init** creates `.airch/config.yaml` (with the project name) and copies `implementation_plan.md` and `implementation_state.md` into the project. Re-running in the same directory overwrites the config and templates (you’ll see a warning). Pattern inspired by OpenClaw’s `setup` and `onboard`.
-
 ### Install from source (no npm publish yet)
 
 If the package isn’t on npm yet:
