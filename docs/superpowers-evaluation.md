@@ -138,3 +138,7 @@ The following superpowers skills are integrated into airch and where they live:
 - **test-driven-development** — `.cursor/skills/test-driven-development/SKILL.md` (and `testing-anti-patterns.md`). Adapted to generate-plan Verify steps and test-runner; no superpowers refs.
 - **writing-skills** — `.cursor/skills/writing-skills/SKILL.md`. Complements skill-creator; verify-before-deploy and anatomy; airch cross-refs only (test-driven-development, verification-before-completion, skill-creator).
 - **finishing-a-development-branch** — Ideas merged into commit-on-complete and execute-plan: verify tests, present options (commit, push/PR, keep as-is, discard), then execute choice. Single-branch flow; no separate skill file.
+
+### Optional skills
+
+- **brainstorming** — `.cursor/skills/brainstorming/SKILL.md` (and `resources/cursor/skills/brainstorming/SKILL.md`). Available for projects that want explicit design approval before planning; explores user intent, requirements, and design via dialogue, then hands off to generate-plan to create the implementation plan (LTM).

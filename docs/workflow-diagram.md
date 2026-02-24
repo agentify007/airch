@@ -20,4 +20,4 @@ flowchart LR
 
 This diagram is refreshed automatically by execute-plan just before the completion commit (workflow-diagram skill).
 
-**Project context:** airch integrates five superpowers-derived skills: verification-before-completion, systematic-debugging, test-driven-development, writing-skills, and finishing-a-development-branch (ideas in commit-on-complete and execute-plan). See `docs/superpowers-evaluation.md` and `resources/superpowers-skills/`.
+**Project context:** airch integrates five superpowers-derived skills: verification-before-completion, systematic-debugging, test-driven-development, writing-skills, and finishing-a-development-branch (ideas in commit-on-complete and execute-plan). Optional: **brainstorming** for design-first dialogue before generate-plan. See `docs/superpowers-evaluation.md` and `resources/superpowers-skills/`.
