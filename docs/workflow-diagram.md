@@ -19,3 +19,5 @@ flowchart LR
 ```
 
 This diagram is refreshed automatically by execute-plan just before the completion commit (workflow-diagram skill).
+
+**Project context:** airch includes skills from [obra/superpowers](https://github.com/obra/superpowers) (e.g. verification-before-completion, systematic-debugging); see `docs/superpowers-evaluation.md` and `resources/superpowers-skills/`.
