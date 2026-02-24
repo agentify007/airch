@@ -41,13 +41,13 @@ If the package isn’t on npm yet:
 ```bash
 git clone <this-repo-url>
 cd airch
-npm run build
-npm link
+pnpm run build
+pnpm link
 # then in any project:
 airch onboard
 ```
 
-Or install globally from the repo: `npm install -g .` (from the airch directory after `npm run build`).
+Or with npm: `npm run build && npm link`. To install globally from the repo: `pnpm add -g .` or `npm install -g .` (from the airch directory after build).
 
 ### 1. Provide your task
 
@@ -119,21 +119,39 @@ airch/
 │   │   ├── development-workflow.mdc    # Always-apply: two-phase protocol + @file refs
 │   │   ├── project-overview.mdc        # Always-apply: tech stack, structure
 │   │   ├── typescript-conventions.mdc  # File-scoped: TS standards
-│   │   ├── cli-patterns.mdc           # File-scoped: Commander.js patterns
+│   │   ├── cli-patterns.mdc            # File-scoped: Commander.js patterns
 │   │   ├── template-patterns.mdc      # File-scoped: template engine patterns
-│   │   └── testing-patterns.mdc       # File-scoped: Vitest patterns
-│   ├── skills/                         # On-demand workflows
-│   │   ├── generate-plan/SKILL.md     # Plan generation from text/Jira/GitHub
-│   │   ├── execute-plan/SKILL.md      # Execution cycle protocol
-│   │   ├── github/SKILL.md            # gh CLI: issues, PRs, CI
-│   │   ├── gh-issues/SKILL.md         # Workflow: issues → fix → PR
-│   │   ├── coding-agent/SKILL.md     # Scoping and delegation patterns
-│   │   ├── skill-creator/SKILL.md     # Creating and updating skills
-│   │   ├── summarize/SKILL.md         # Summarize URLs/files/videos
-│   │   └── session-logs/SKILL.md      # Search past conversations
+│   │   └── testing-patterns.mdc        # File-scoped: Vitest patterns
+│   ├── skills/                         # On-demand workflows (see docs/SKILLS-USAGE.md)
+│   │   ├── generate-plan/SKILL.md
+│   │   ├── execute-plan/SKILL.md
+│   │   ├── brainstorming/SKILL.md
+│   │   ├── commit-on-complete/SKILL.md
+│   │   ├── workflow-diagram/SKILL.md
+│   │   ├── verification-before-completion/SKILL.md
+│   │   ├── test-driven-development/SKILL.md
+│   │   ├── systematic-debugging/SKILL.md
+│   │   ├── writing-skills/SKILL.md
+│   │   ├── github/SKILL.md
+│   │   ├── gh-issues/SKILL.md
+│   │   ├── coding-agent/SKILL.md
+│   │   ├── skill-creator/SKILL.md
+│   │   ├── summarize/SKILL.md
+│   │   └── session-logs/SKILL.md
 │   └── agents/                         # Delegated specialists
-│       ├── verifier.md                # Validates work against plan criteria
-│       └── test-runner.md             # Runs tests after code changes
+│       ├── verifier.md                 # Validates work against plan criteria
+│       └── test-runner.md              # Runs tests after code changes
+├── docs/
+│   ├── workflow-diagram.md             # Mermaid diagram (refreshed by execute-plan before commit)
+│   └── SKILLS-USAGE.md                # Full skill reference
+├── resources/                          # Shipped with the tool (airch init copies into .cursor)
+│   └── cursor/
+│       ├── skills/                    # All skills above
+│       ├── agents/                     # verifier, test-runner, workflow-diagram
+│       └── rules/                      # development-workflow + stacks (nodejs, java, etc.)
+├── templates/                          # IMMUTABLE — LTM/STM templates
+│   ├── implementation_plan.md
+│   └── implementation_state.md
 ├── implementation_plan.md             # LTM — generated plan (starts empty)
 ├── implementation_state.md            # STM — progress tracker
 └── README.md
@@ -153,9 +171,12 @@ airch/
 │  • template-patterns — src/template + resources     │
 │  • testing-patterns — tests/**/*.ts                 │
 ├─────────────────────────────────────────────────────┤
-│  Skills (on-demand)                                 │
-│  • /generate-plan — create plan from input          │
-│  • /execute-plan — run the execution cycle          │
+│  Skills (on-demand) — full list in docs/SKILLS-USAGE│
+│  • generate-plan, execute-plan — core workflow     │
+│  • brainstorming, commit-on-complete, workflow-     │
+│    diagram, verification-before-completion, TDD,    │
+│    systematic-debugging, writing-skills, github,    │
+│    gh-issues, coding-agent, skill-creator, etc.     │
 ├─────────────────────────────────────────────────────┤
 │  Subagents (delegated, isolated context)            │
 │  • verifier — validates work against plan criteria  │
@@ -168,7 +189,9 @@ airch/
 **Subagents** handle delegated tasks in isolated context windows (saves main context).
 **Semantic search** works automatically — file organization is optimized for it.
 
-For a **full list of skills and how to use each**, see **[docs/SKILLS-USAGE.md](docs/SKILLS-USAGE.md)** (generate-plan, execute-plan, github, gh-issues, coding-agent, skill-creator, summarize, session-logs).
+The **workflow diagram** lives in [docs/workflow-diagram.md](docs/workflow-diagram.md). Execute-plan refreshes it automatically just before the completion commit so the diagram stays in sync.
+
+For a **full list of skills and how to use each**, see **[docs/SKILLS-USAGE.md](docs/SKILLS-USAGE.md)**.
 
 ## Input Sources
 

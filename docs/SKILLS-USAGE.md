@@ -1,6 +1,6 @@
 # Skills usage guide
 
-This document describes how to use each skill available in the airch project. Skills are loaded by Cursor from `.cursor/skills/` (in-repo) or from the `.cursor/` folder created by `airch init` (which copies from `resources/cursor/skills/`).
+This document describes how to use each skill available in the airch project. Skills are loaded by Cursor from `.cursor/skills/` (in-repo) or from the `.cursor/` folder created by `airch init` (which copies the full `resources/cursor/` bundle: skills, agents, rules, and optionally a stack rule).
 
 ---
 
@@ -37,6 +37,101 @@ This document describes how to use each skill available in the airch project. Sk
 **Parallel execution:** When the plan marks a **parallel group** (e.g. “**Parallel group:** Steps 2.1, 2.2, 2.3”) or the next steps in the phase have no shared deliverables and no ordering requirement, the agent may run those steps **in parallel** (e.g. via Cursor subagents in one turn). Criteria and STM format for batches are in the execute-plan skill.
 
 **See:** `.cursor/skills/execute-plan/SKILL.md`
+
+---
+
+### brainstorming
+
+**When to use:** When you want explicit design approval before planning; before any creative work (features, components, new behavior). Optional alongside generate-plan for design-first dialogue.
+
+**How to use:**
+
+1. Explore project context, then ask clarifying questions one at a time.
+2. Propose 2–3 approaches with trade-offs and a recommendation.
+3. Present the design in sections; get user approval after each section.
+4. Do **not** write code or invoke implementation skills until the user has approved the design.
+5. Write the design to `docs/plans/YYYY-MM-DD-<topic>-design.md`, then invoke **generate-plan** to create the implementation plan (LTM).
+
+**See:** `.cursor/skills/brainstorming/SKILL.md`
+
+---
+
+### commit-on-complete
+
+**When to use:** After execute-plan reports all steps complete and you want to commit with a plan-derived message; or when the user says “commit the plan” / “commit the implementation”. Execute-plan runs this automatically at completion; this skill is for reference or manual invocation.
+
+**How to use:**
+
+1. Read `implementation_plan.md` for **Source** (Reference) and **Scope**.
+2. Build commit message: `feat: [first Scope bullet]` or `chore(plan): [Reference]`.
+3. Run `git add -A` and `git commit -m "<message>"`. If not a git repo or commit fails, report and continue cleanup as needed.
+
+**See:** `.cursor/skills/commit-on-complete/SKILL.md`
+
+---
+
+### workflow-diagram
+
+**When to use:** User asks for a workflow/architecture diagram, or when execute-plan runs it automatically just before the completion commit. Updates existing diagram files when present.
+
+**How to use:**
+
+- Produce or update a Mermaid diagram (flowchart or sequence) of the project and its workflow.
+- Default path: `docs/workflow-diagram.md` (or `docs/architecture.md`). Search for existing diagram files before creating new ones.
+- Execute-plan invokes this in Completion Cleanup so the refreshed diagram is included in the commit.
+
+**See:** `.cursor/skills/workflow-diagram/SKILL.md`
+
+---
+
+### verification-before-completion
+
+**When to use:** Before claiming work is complete, fixed, or passing; before committing or creating PRs. Requires running verification commands and confirming output before making success claims.
+
+**How to use:**
+
+- Identify the command that proves the claim (tests, lint, build).
+- Run the full command, read output and exit code, then state the claim with evidence.
+- Do not use “should”, “probably”, or express satisfaction before verification. The execute-plan pre-completion gate and verifier agent embody this discipline.
+
+**See:** `.cursor/skills/verification-before-completion/SKILL.md`
+
+---
+
+### test-driven-development
+
+**When to use:** When implementing any feature or bugfix, before writing implementation code.
+
+**How to use:**
+
+- Write the test first; watch it fail (red); write minimal code to pass (green); refactor.
+- No production code without a failing test first. In airch, align with generate-plan’s Verify sections and the test-runner agent.
+
+**See:** `.cursor/skills/test-driven-development/SKILL.md`
+
+---
+
+### systematic-debugging
+
+**When to use:** When encountering any bug, test failure, or unexpected behavior, before proposing fixes.
+
+**How to use:**
+
+- Complete root-cause investigation (Phase 1) before proposing fixes. No fixes without root cause. Use the four phases: Root Cause Investigation → Hypothesis → Fix and Verify → Document.
+
+**See:** `.cursor/skills/systematic-debugging/SKILL.md`
+
+---
+
+### writing-skills
+
+**When to use:** When creating or editing skills, or verifying skills work before deployment.
+
+**How to use:**
+
+- Apply TDD to skills: run baseline scenarios (watch agent fail without skill), write or edit the skill, verify agent complies. Complements **skill-creator** (structure/packaging). Use **verification-before-completion** before claiming a skill is ready.
+
+**See:** `.cursor/skills/writing-skills/SKILL.md`
 
 ---
 
@@ -148,22 +243,33 @@ In Cursor you typically run **one issue at a time**: use generate-plan with the 
 
 ## Quick reference
 
-| Skill           | Use for                                              | Prerequisites / notes                    |
-|----------------|------------------------------------------------------|-----------------------------------------|
-| **generate-plan** | Create LTM/STM plan from task/Jira/GitHub           | None                                    |
-| **execute-plan**  | Run plan steps, update state, cleanup on completion | Plan already generated and approved     |
-| **github**       | PRs, issues, CI, issue body for plans                | `gh` installed and authenticated        |
-| **gh-issues**     | Workflow: issues → fix → PR → reviews                | `gh`; adapt to one issue per run        |
-| **coding-agent**  | Scoping, delegation, PR review safety               | None                                    |
-| **skill-creator** | Designing and writing skills                         | None                                    |
-| **summarize**     | Summarize URLs/files/videos                          | Optional: summarize CLI                 |
-| **session-logs**  | Search past conversations                            | `jq`, `rg`; adapt log path              |
+| Skill                         | Use for                                              | Prerequisites / notes                    |
+|------------------------------|------------------------------------------------------|------------------------------------------|
+| **generate-plan**            | Create LTM/STM plan from task/Jira/GitHub            | None                                     |
+| **execute-plan**             | Run plan steps, update state, cleanup on completion  | Plan already generated and approved       |
+| **brainstorming**            | Design-first dialogue before planning                | None                                     |
+| **commit-on-complete**       | Commit with plan-derived message (reference/manual)  | Execute-plan runs this at completion      |
+| **workflow-diagram**         | Produce/update Mermaid workflow diagram               | Run by execute-plan before commit        |
+| **verification-before-completion** | Evidence before completion claims             | None                                     |
+| **test-driven-development** | Red-green-refactor for features/bugfixes             | None                                     |
+| **systematic-debugging**     | Root cause before fixes                              | None                                     |
+| **writing-skills**           | Create/edit skills; verify before deploy             | None                                     |
+| **github**                   | PRs, issues, CI, issue body for plans                | `gh` installed and authenticated         |
+| **gh-issues**                | Workflow: issues → fix → PR → reviews                 | `gh`; adapt to one issue per run         |
+| **coding-agent**             | Scoping, delegation, PR review safety                 | None                                     |
+| **skill-creator**            | Designing and writing skills                         | None                                     |
+| **summarize**                | Summarize URLs/files/videos                          | Optional: summarize CLI                   |
+| **session-logs**             | Search past conversations                            | `jq`, `rg`; adapt log path                |
 
 ---
 
 ## Adding skills to a project
 
 - **In the airch repo:** Skills live under `.cursor/skills/`. Edit or add `SKILL.md` there.
-- **In a user project:** Run `airch init` (or init with a project path). That copies `resources/cursor/skills/` into the project’s `.cursor/skills/`, so generate-plan, execute-plan, github, gh-issues, coding-agent, skill-creator, summarize, and session-logs are available there too.
+- **In a user project:** Run `airch init` (or init with a project path). That copies the full **`resources/cursor/`** bundle into the project's `.cursor/`:
+  - **skills/** — all skills listed in the Quick reference above
+  - **agents/** — verifier, test-runner, workflow-diagram
+  - **rules/** — development-workflow and other rules
+  - **rules/stacks/** — when project type is detected (e.g. Node, Java, Laravel, Symfony), the matching stack rule is copied as `rules/project-stack.mdc`
 
 To add a **new** skill for all users, add it under `resources/cursor/skills/<skill-name>/SKILL.md` and re-run init in target projects (or copy the folder into `.cursor/skills/`).

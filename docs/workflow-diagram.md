@@ -20,4 +20,4 @@ flowchart LR
 
 This diagram is refreshed automatically by execute-plan just before the completion commit (workflow-diagram skill).
 
-**Project context:** airch integrates five superpowers-derived skills: verification-before-completion, systematic-debugging, test-driven-development, writing-skills, and finishing-a-development-branch (ideas in commit-on-complete and execute-plan). Optional: **brainstorming** for design-first dialogue before generate-plan. Skills live in `.cursor/skills/` and `resources/cursor/skills/`.
+**Project context:** airch ships a full skill set (generate-plan, execute-plan, brainstorming, commit-on-complete, workflow-diagram, verification-before-completion, test-driven-development, systematic-debugging, writing-skills, github, gh-issues, coding-agent, skill-creator, summarize, session-logs) and subagents (verifier, test-runner). Init copies the `resources/cursor/` bundle (skills, agents, rules, optional stack rule) into the project’s `.cursor/`. See README and docs/SKILLS-USAGE.md.
