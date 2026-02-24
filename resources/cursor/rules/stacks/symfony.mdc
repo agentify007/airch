@@ -1,0 +1,16 @@
+---
+description: Symfony project conventions for airch workflow
+alwaysApply: true
+---
+
+# Symfony Conventions
+
+When working on this project, follow Symfony conventions:
+
+- **Structure:** Controllers in `src/Controller/`, entities in `src/Entity/`, services in `src/Service/`
+- **Config:** YAML in `config/`, environment-specific in `config/packages/`
+- **Tests:** PHPUnit in `tests/`, run with `php bin/phpunit` or `composer test`
+- **Console:** Commands in `src/Command/`, run with `php bin/console`
+- **Dependencies:** Composer; lockfile is `composer.lock`
+
+Use the project's existing patterns and namespace structure. Prefer Symfony best practices and the project's coding standards.

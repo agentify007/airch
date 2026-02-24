@@ -1,0 +1,15 @@
+---
+description: Java / JVM project conventions for airch workflow
+alwaysApply: true
+---
+
+# Java Conventions
+
+When working on this project, follow Java conventions:
+
+- **Build:** Maven (`pom.xml`) or Gradle (`build.gradle` / `build.gradle.kts`); use the project's build tool
+- **Structure:** Standard layout (e.g. `src/main/java/`, `src/test/java/` for Maven/Gradle)
+- **Tests:** JUnit; run with `mvn test`, `./gradlew test`, or the project's test command
+- **Dependencies:** Declared in `pom.xml` or `build.gradle`; do not assume a specific framework unless present
+
+Use the project's existing package structure and coding style. Prefer the build tool and test runner the project already uses.

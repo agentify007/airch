@@ -1,0 +1,44 @@
+---
+description: Patterns for the TemplateRenderer and resource template files
+globs: "{src/template/**/*.ts,resources/**/*.md}"
+alwaysApply: false
+---
+
+# Template Patterns
+
+## TemplateRenderer Syntax
+
+The renderer supports three constructs only — keep it simple:
+
+- `{{variable}}` — replaced with the value from the data object
+- `{{#if variable}}...{{/if}}` — block included only if variable is truthy
+- `{{#each items}}{{this}}{{/each}}` — block repeated for each item in the array
+
+No nesting of `#if` inside `#each` or vice versa in v1. Keep templates flat and readable.
+
+## Resource Template Files
+
+Templates live under `resources/` and are plain Markdown files with `{{placeholders}}`.
+
+Available variables come from `.airch/config.yaml`:
+
+- `{{project_name}}` — from `project.name`
+
+The active-workflow.md template uses `{{project_name}}` to personalize the generated Cursor rule.
+
+## Cursor Rule (.mdc) Output Format
+
+When generating .mdc files, the WorkflowInstaller must prepend YAML frontmatter:
+
+```markdown
+---
+description: Short description of what this rule does
+alwaysApply: true
+---
+
+# Rule Title
+
+Rule content from rendered template...
+```
+
+The frontmatter is NOT part of the template — the installer adds it based on rule metadata.

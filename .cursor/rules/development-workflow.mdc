@@ -1,0 +1,50 @@
+---
+description: Plan-driven, state-managed development workflow using LTM/STM two-file system
+alwaysApply: true
+---
+
+# Development Workflow
+
+This project uses a **Plan-Driven, State-Managed Workflow** with two persistent files:
+
+- **`implementation_plan.md`** (LTM) — READ-ONLY during execution. The structured implementation plan with phases, steps, deliverables, and verification criteria.
+- **`implementation_state.md`** (STM) — Read/Write. Tracks current task, progress, completed work, and errors.
+
+> **Template protection:** The canonical templates for these files live in `templates/`. NEVER modify files in the `templates/` directory — they are product assets shipped to users. The `init` command copies them to the user's project at runtime.
+
+## Two Phases
+
+### Phase A: Generate Plan
+
+The plan starts empty. The first step is always to generate it from user input:
+- **Direct text** — user describes what to build
+- **Jira ticket** — user provides a ticket key (e.g., `PROJ-123`), fetched via MCP
+- **GitHub issue** — user provides an issue URL or `#number`, fetched via `gh`
+
+The plan is generated, the user reviews and approves it, then execution begins.
+
+### Phase B: Execute Plan
+
+Once approved, execution follows a continuous cycle within each phase:
+Read STM → Read LTM → Execute task → Update STM → Repeat.
+Pauses between phases for user approval. Stops immediately on errors.
+
+## Rules of Engagement
+
+1. **Plan first.** Never start coding without a generated and approved plan.
+2. **One task at a time.** Never skip ahead or work on multiple steps simultaneously.
+3. **Always verify.** Run the verification listed in the plan step before marking complete.
+4. **LTM is sacred.** Never modify `implementation_plan.md` during execution.
+5. **STM is always current.** Update `implementation_state.md` after every step, before moving on.
+6. **Errors halt execution.** On failure, record the error in STM and stop.
+7. **Phases are checkpoints.** Pause at the end of each phase to report progress and get approval to continue.
+8. **Templates are immutable.** NEVER modify files in `templates/`. They are read-only product assets.
+
+## Workflow Triggers
+
+| User says | Action |
+|-----------|--------|
+| Task description, Jira ticket, or GitHub issue | `/generate-plan` — create the plan |
+| "start", "begin", "continue", "resume" | `/execute-plan` — run the execution cycle |
+| "start phase N" or "start step N.M" | Update STM to that step → execute |
+| Provides a fix after an error | Read STM errors → apply fix → re-attempt → resume |

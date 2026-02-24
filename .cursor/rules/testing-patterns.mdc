@@ -1,0 +1,60 @@
+---
+description: Vitest testing patterns and conventions
+globs: tests/**/*.ts
+alwaysApply: false
+---
+
+# Testing Patterns
+
+## Structure
+
+- Mirror `src/` structure under `tests/`: `src/scanner/framework-detector.ts` → `tests/scanner/framework-detector.test.ts`
+- Test file name = source file name + `.test.ts` suffix
+- One test file per source module
+
+## Vitest Conventions
+
+- Use `describe` / `it` blocks (not `test`)
+- Use `expect` for assertions
+- Use `beforeEach` / `afterEach` for setup/teardown, avoid shared mutable state
+- Use `vi.fn()` for mocks, `vi.spyOn()` for spying
+
+## Test Organization
+
+```typescript
+import { describe, it, expect, beforeEach } from 'vitest';
+import { detectFramework } from '../../src/scanner/framework-detector.js';
+
+describe('detectFramework', () => {
+  // Happy path first
+  it('detects Symfony from composer.json', () => {
+    const result = detectFramework(FIXTURES.symfonyProject);
+    expect(result).toBe('symfony');
+  });
+
+  it('detects Laravel from composer.json', () => {
+    const result = detectFramework(FIXTURES.laravelProject);
+    expect(result).toBe('laravel');
+  });
+
+  // Edge cases and errors last
+  it('throws when no composer.json found', () => {
+    expect(() => detectFramework('/nonexistent'))
+      .toThrow(ProjectNotFoundError);
+  });
+});
+```
+
+## Test Fixtures
+
+- Use a `tests/fixtures/` directory for sample project structures
+- Create fixture builders for complex test data, not large static files
+- Each test should be self-contained — avoid shared mutable state
+- Use `tmp` directories (via `fs.mkdtempSync`) for tests that write files
+
+## What to Test
+
+- Scanner: detection accuracy with various composer.json contents and directory structures
+- TemplateRenderer: placeholder substitution, conditionals, iteration, edge cases
+- WorkflowManager: state transitions, validation, error handling
+- Commands: test the underlying service functions, not the CLI wiring

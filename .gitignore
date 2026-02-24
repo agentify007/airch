@@ -1,0 +1,9 @@
+# Working LTM/STM at repo root (templates in templates/ are tracked)
+/implementation_plan.md
+/implementation_state.md
+
+/node_modules/
+/dist/
+
+# When running airch inside this repo, workspace lives here
+/airch-workspace/

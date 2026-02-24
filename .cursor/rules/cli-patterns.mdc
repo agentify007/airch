@@ -1,0 +1,63 @@
+---
+description: Commander.js CLI command patterns for CLI commands
+globs: src/commands/**/*.ts
+alwaysApply: false
+---
+
+# CLI Command Patterns
+
+## Command Structure
+
+- Each command lives in its own file under `src/commands/`
+- Export a factory function that receives the root `Command` and registers a subcommand
+- Keep command handlers thin — parse input, call a service, format output
+
+## Output Style
+
+- Use `chalk` for consistent, attractive terminal output
+- Green for success messages, yellow for warnings, red for errors
+- Use simple table formatting for structured data (pad columns with spaces)
+- Use a spinner (ora or similar) for long operations
+
+## Command Naming
+
+- Setup commands: `init`, `install`
+- Workflow commands: `start`, `status`, `next`, `done`
+
+## Example
+
+```typescript
+import { Command } from 'commander';
+import chalk from 'chalk';
+import { ConfigManager } from '../config/config-manager.js';
+
+export function registerInitCommand(program: Command): void {
+  program
+    .command('init [path]')
+    .description('Create .airch/config.yaml with project name')
+    .option('-n, --name <name>', 'Project name (default: directory name)')
+    .action(async (targetPath, options) => {
+      const projectPath = targetPath ?? process.cwd();
+
+      console.log(chalk.bold('\n  Initializing airch\n'));
+
+      const config = new ConfigManager(projectPath);
+      config.init(options.name ?? path.basename(projectPath));
+
+      console.log(chalk.green('  ✓ Created .airch/config.yaml\n'));
+    });
+}
+```
+
+## Keep Commands Thin
+
+Commands should only:
+1. Parse input (arguments, options)
+2. Call a service (ConfigManager, WorkflowInstaller, WorkflowManager)
+3. Format output
+
+Business logic belongs in the service modules, not in commands.
+
+## Entry Point
+
+`src/index.ts` creates the root `Command`, registers all subcommands, and calls `program.parseAsync(process.argv)`.

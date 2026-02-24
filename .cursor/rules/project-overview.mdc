@@ -1,0 +1,68 @@
+---
+description: Overview of the airch project -- what it is, architecture, key decisions
+alwaysApply: true
+---
+
+# airch Project Overview
+
+A structured agentic development workflow for Cursor. Takes a task description, Jira ticket, or GitHub issue as input, generates a step-by-step implementation plan, then executes it autonomously with state tracking.
+
+## Key Decisions
+
+- TypeScript 5.9+, Node.js ≥22
+- pnpm for package management
+- Commander.js for CLI command routing
+- Plain Markdown templates with `{{placeholder}}` substitution
+- tsdown for bundling into a single distributable
+- oxlint for linting, Vitest for testing
+- Runtime deps: commander, chalk, js-yaml
+
+## Workflow
+
+```
+Input (text / Jira / GitHub)
+  → /generate-plan → implementation_plan.md (LTM)
+  → User reviews and approves
+  → /execute-plan → reads LTM + STM → executes tasks → updates STM
+  → Repeat until done or error
+```
+
+## Cursor Features in Use
+
+| Feature | Location | Purpose |
+|---------|----------|---------|
+| Rules | `.cursor/rules/` | Coding conventions, workflow protocol, @file refs to LTM/STM |
+| Skills | `.cursor/skills/generate-plan/` | Plan generation from text, Jira, or GitHub input |
+| Skills | `.cursor/skills/execute-plan/` | Execution cycle protocol (read → execute → update) |
+| Subagents | `.cursor/agents/verifier.md` | Validates completed work against plan criteria |
+| Subagents | `.cursor/agents/test-runner.md` | Runs tests proactively after code changes |
+
+## Directory Structure
+
+```
+bin/airch.js                     # CLI entry point (thin wrapper)
+src/
+  index.ts                       # CLI bootstrap, register commands
+  commands/                      # All CLI commands (init, install, start, status, next, done)
+  config/config-manager.ts       # .airch/config.yaml read/write
+  template/template-renderer.ts  # {{var}}, {{#if}}, {{#each}} engine
+  workflow/workflow-manager.ts    # State file lifecycle
+  generator/workflow-installer.ts # Copies workflow defs + prompts + cursor rule
+  errors/                        # Custom error classes
+templates/                       # IMMUTABLE — product templates shipped to users
+  implementation_plan.md         # LTM template (copied to user project by init)
+  implementation_state.md        # STM template (copied to user project by init)
+resources/                       # Predefined content shipped with the tool
+  workflows/feature-development/ # 5-step feature workflow definition + prompts
+  workflows/bug-fix/             # 5-step bug-fix workflow definition + prompts
+  rules/active-workflow.md       # Template for active-workflow.mdc cursor rule
+tests/                           # Vitest tests
+```
+
+## Naming Conventions
+
+- Commands: `{action}.ts` (e.g., `init.ts`, `start.ts`) exporting a factory function
+- Services: `{what}-manager.ts` or `{what}-installer.ts`
+- Errors: `{what}-error.ts`
+- Types/interfaces: co-located in the module that owns them, or in a `types.ts` if shared
+- All filenames: kebab-case

@@ -1,0 +1,16 @@
+---
+description: Node.js / JavaScript / TypeScript project conventions for airch workflow
+alwaysApply: true
+---
+
+# Node.js Conventions
+
+When working on this project, follow Node.js conventions:
+
+- **Package manager:** Infer from lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lockb`)
+- **Scripts:** Use `package.json` scripts for test, build, lint (e.g. `npm test`, `pnpm run build`)
+- **Structure:** Follow the project's existing layout (e.g. `src/`, `lib/`, config in root or `config/`)
+- **Tests:** Use the project's test runner (Vitest, Jest, Mocha, etc.) and run via the package script
+- **Lint/Format:** Use the project's config (ESLint, Biome, oxlint, etc.)
+
+Use the project's existing patterns. Do not assume a specific framework unless the codebase shows one.

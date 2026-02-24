@@ -1,0 +1,84 @@
+---
+description: TypeScript coding standards and conventions for this project
+globs: "{src,tests}/**/*.ts"
+alwaysApply: false
+---
+
+# TypeScript Conventions
+
+## Language Level
+
+- TypeScript 5.9+ with `strict: true` in tsconfig
+- Target: ES2024 (Node.js ≥22)
+- Use modern features: `using` declarations, top-level await, `satisfies`, const type parameters
+
+## Module System
+
+- ESM only (`"type": "module"` in package.json)
+- Use `.js` extensions in import paths (TypeScript resolves to `.ts` at compile time)
+- Barrel exports (`index.ts`) only at module boundaries, not within modules
+
+## Type Safety
+
+- No `any` — use `unknown` and narrow
+- Prefer discriminated unions over optional fields for variant types
+- Use `readonly` for arrays/objects that shouldn't be mutated
+- Prefer `interface` for object shapes, `type` for unions/intersections/mapped types
+- Use `satisfies` to validate literals against a type without widening
+
+## Functions & Classes
+
+- Prefer plain functions and modules over classes
+- Use classes only when stateful lifecycle management is needed (e.g., WorkflowManager, ConfigManager)
+- Keep classes small — single responsibility
+- No inheritance; use composition
+- No decorators
+
+## Error Handling
+
+- Throw specific error subclasses, never bare `Error`
+- Custom errors live in `src/errors/`
+- Use early returns to reduce nesting
+- Handle errors at the boundary (commands), not deep in library code
+
+## Code Style
+
+```typescript
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import yaml from 'js-yaml';
+import { ConfigNotFoundError } from '../errors/index.js';
+
+interface Config {
+  readonly project: {
+    readonly name: string;
+    readonly path: string;
+  };
+  readonly installed_at: string;
+}
+
+export class ConfigManager {
+  private readonly configPath: string;
+
+  constructor(private readonly projectPath: string) {
+    this.configPath = path.join(projectPath, '.airch', 'config.yaml');
+  }
+
+  read(): Config {
+    if (!fs.existsSync(this.configPath)) {
+      throw new ConfigNotFoundError(this.projectPath);
+    }
+
+    const raw = fs.readFileSync(this.configPath, 'utf-8');
+    return yaml.load(raw) as Config;
+  }
+}
+```
+
+## Naming
+
+- Files: `kebab-case.ts`
+- Variables/functions: `camelCase`
+- Types/interfaces: `PascalCase`
+- Constants: `UPPER_SNAKE_CASE` for true constants, `camelCase` for derived values
+- No `I` prefix on interfaces, no `T` prefix on types

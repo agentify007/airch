@@ -1,0 +1,16 @@
+---
+description: Laravel project conventions for airch workflow
+alwaysApply: true
+---
+
+# Laravel Conventions
+
+When working on this project, follow Laravel conventions:
+
+- **Structure:** Controllers in `app/Http/Controllers/`, models in `app/Models/`, jobs in `app/Jobs/`
+- **Config:** PHP in `config/`
+- **Tests:** PHPUnit in `tests/`, run with `php artisan test` or `composer test`
+- **Artisan:** Commands via `php artisan`; custom commands in `app/Console/Commands/`
+- **Dependencies:** Composer; lockfile is `composer.lock`
+
+Use the project's existing patterns and Laravel conventions. Prefer Eloquent and framework helpers where appropriate.
