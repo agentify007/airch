@@ -145,13 +145,28 @@ When a parallel batch is in progress, list multiple step IDs (e.g. "Steps 2.1, 2
 4. Ask **once** for confirmation to begin
 5. Upon confirmation, start the Execution Cycle (continuous within the current phase)
 
+## Pre-completion gate
+
+**Before** any completion cleanup (report, commit, delete), when **all steps are complete**:
+
+1. **Run the client project's test and lint** — Detect commands the same way as generate-plan (Step 3): check `package.json` scripts, `Makefile`, `Cargo.toml`, `pyproject.toml`, etc. for test and lint commands. Run the project's **test** command. Run the project's **lint** command if the project has one.
+2. **If test or lint fails:** Do **not** commit. Do **not** delete LTM or STM. Update `implementation_state.md`: set **Errors / Blockers** with the failure (e.g. "Pre-completion gate failed: test failed" or "lint failed"). Report the failure to the user. **STOP** and wait for user instruction.
+3. **If the project has no lint command,** only the test command is required. If the project has neither test nor lint, proceed to completion cleanup (report → commit → delete).
+4. **Only when the gate passes** (test and lint both pass, or only test/lint exists and passes) proceed to **Completion Cleanup** below.
+
 ## Completion Cleanup
 
-When **all steps are complete** (no more steps in the plan):
+**Only after the pre-completion gate passes**, when **all steps are complete** (no more steps in the plan):
 
 1. Report the final completion status to the user.
-2. **Delete** `implementation_plan.md`.
-3. **Delete** `implementation_state.md`.
+2. **Commit the completed work** (so changes are not left uncommitted):
+   - Read `implementation_plan.md` to get **Source** (Reference) and **Scope**.
+   - Build a commit message: e.g. `feat: complete implementation — [first Scope bullet]` or, if Reference is a ticket/issue, `chore(plan): complete [Reference]`.
+   - Run `git add -A` (or `git add .`), then `git commit -m "<message>"`.
+   - If the project is **not a git repo** or **git commit fails**: report the issue to the user, then still proceed to delete LTM and STM so cleanup completes. Do not block cleanup on commit success.
+   - **Note:** When the pre-completion gate is in effect (see execute-plan skill), commit and cleanup run only after the gate (project test + lint) passes.
+3. **Delete** `implementation_plan.md`.
+4. **Delete** `implementation_state.md`.
 
 This removes the plan and state files so the project is clean. The user can run `/generate-plan` again for a new task.
 

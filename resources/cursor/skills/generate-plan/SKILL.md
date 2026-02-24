@@ -109,6 +109,7 @@ Guidelines:
 - Order steps so each builds on the previous — no forward dependencies
 - Keep steps small enough to complete in one focused session
 - Include test steps alongside implementation — don't leave testing to the end
+- **Final verification (required):** Every plan **MUST** end with a final verification phase (e.g. "Phase N: Final verification") or a final step in the last phase. That step's **Verify** section must include: run the project's **test** command (from Step 3 detection), run the project's **lint** command if the project has one, and optionally **build** if the project has a build script. Use the same detection as Step 3 (package.json scripts, Makefile, Cargo.toml, pyproject.toml, etc.). This ensures the client's tests and lint are always run before plan completion.
 - End with a verification/polish phase
 - Each phase should represent a meaningful milestone the user can review
 - **For bugs:** include a reproduce/root-cause step early; then fix, test, verify.

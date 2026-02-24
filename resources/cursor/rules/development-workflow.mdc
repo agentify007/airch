@@ -27,7 +27,7 @@ The plan is generated, the user reviews and approves it, then execution begins.
 
 Once approved, execution follows a continuous cycle within each phase:
 Read STM → Read LTM → Execute task → Update STM → Repeat.
-Pauses between phases for user approval. Stops immediately on errors.
+Pauses between phases for user approval. Stops immediately on errors. **Completion includes an automatic commit** (message from plan) before LTM/STM are removed; see execute-plan skill.
 
 ## Rules of Engagement
 
@@ -39,6 +39,7 @@ Pauses between phases for user approval. Stops immediately on errors.
 6. **Errors halt execution.** On failure, record the error in STM and stop.
 7. **Phases are checkpoints.** Pause at the end of each phase to report progress and get approval to continue.
 8. **Templates are immutable.** NEVER modify files in `templates/`. They are read-only product assets.
+9. **Commit on success.** On successful plan completion (all steps done), commit all changes with a message derived from the plan (Source/Scope) before removing LTM/STM. See the execute-plan skill for the exact steps. If not in a git repo or commit fails, report and still remove plan/state so the project is clean.
 
 ## Workflow Triggers
 
