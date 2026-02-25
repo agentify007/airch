@@ -1,0 +1,524 @@
+---
+description: shadcn/ui stack guidelines for ui-ux-pro-max (project-specific)
+alwaysApply: false
+---
+
+# shadcn/ui — Stack Guidelines
+
+Apply these guidelines when building or reviewing UI with shadcn/ui (React). Source: [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) stacks data.
+
+---
+
+## Setup
+
+### Use CLI for installation
+Install components via shadcn CLI for proper setup.
+- **Do:** npx shadcn@latest add component-name
+- **Don't:** Manual copy-paste from docs
+- **Good:** `npx shadcn@latest add button`
+- **Bad:** Copy component code manually
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/cli)
+
+### Initialize project properly
+Run init command to set up components.json and globals.css.
+- **Do:** npx shadcn@latest init before adding components
+- **Don't:** Skip init and add components directly
+- **Good:** `npx shadcn@latest init`
+- **Bad:** npx shadcn@latest add button (without init)
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/installation)
+
+### Configure path aliases
+Set up proper import aliases in tsconfig and components.json.
+- **Do:** Use @/components/ui path aliases
+- **Don't:** Relative imports like ../../components
+- **Good:** `import { Button } from "@/components/ui/button"`
+- **Bad:** import { Button } from "../../components/ui/button"
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/installation)
+
+---
+
+## Theming
+
+### Use CSS variables for colors
+Define colors as CSS variables in globals.css for theming.
+- **Do:** CSS variables in :root and .dark
+- **Don't:** Hardcoded color values in components
+- **Good:** `bg-primary text-primary-foreground`
+- **Bad:** bg-blue-500 text-white
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/theming)
+
+### Follow naming convention
+Use semantic color names with foreground pattern.
+- **Do:** primary/primary-foreground secondary/secondary-foreground
+- **Don't:** Generic color names
+- **Good:** --primary --primary-foreground
+- **Bad:** --blue --light-blue
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/theming)
+
+### Support dark mode
+Include .dark class styles for all custom CSS.
+- **Do:** Define both :root and .dark color schemes
+- **Don't:** Only light mode colors
+- **Good:** .dark { --background: 240 10% 3.9%; }
+- **Bad:** No .dark class styles
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/dark-mode)
+
+---
+
+## Components
+
+### Use component variants
+Leverage cva variants for consistent styling.
+- **Do:** Use variant prop for different styles
+- **Don't:** Inline conditional classes
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Compose with className
+Add custom classes via className prop for overrides.
+- **Do:** Extend with className for one-off customizations
+- **Don't:** Modify component source directly
+- **Bad:** Edit button.tsx to add w-full
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Use size variants consistently
+Apply size prop for consistent sizing across components.
+- **Do:** size="sm" size="lg" for sizing
+- **Don't:** Mix size classes inconsistently
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Prefer compound components
+Use provided sub-components for complex UI.
+- **Do:** Card + CardHeader + CardContent pattern
+- **Don't:** Single component with many props
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/card)
+
+---
+
+## Dialog
+
+### Use Dialog for modal content
+Dialog component for overlay modal windows.
+- **Do:** Dialog for confirmations forms details
+- **Don't:** AlertDialog styled as modal
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/dialog)
+
+### Handle dialog state properly
+Use open and onOpenChange for controlled dialogs.
+- **Do:** Controlled state with useState
+- **Don't:** Uncontrolled with default open only
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/dialog)
+
+### Include proper dialog structure
+Use DialogHeader DialogTitle DialogDescription.
+- **Do:** Complete semantic structure
+- **Don't:** Missing title or description
+- **Bad:** <DialogContent> only
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/dialog)
+
+---
+
+## Sheet
+
+### Use Sheet for side panels
+Sheet component for slide-out panels and drawers.
+- **Do:** Sheet for navigation filters settings
+- **Don't:** Dialog for side content
+- **Bad:** Dialog with slide animation
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/sheet)
+
+### Specify sheet side
+Set side prop for sheet slide direction.
+- **Do:** Explicit side="left" or side="right"
+- **Don't:** Default side without consideration
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/sheet)
+
+---
+
+## Form
+
+### Use Form with react-hook-form
+Integrate Form component with react-hook-form for validation.
+- **Do:** useForm + Form + FormField pattern
+- **Don't:** Custom form handling without Form
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/form)
+
+### Use FormField for inputs
+Wrap inputs in FormField for proper labeling and errors.
+- **Do:** FormField + FormItem + FormLabel + FormControl
+- **Don't:** Input without FormField wrapper
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/form)
+
+### Display form messages
+Use FormMessage for validation error display.
+- **Do:** FormMessage after FormControl
+- **Don't:** Custom error text without FormMessage
+- **Bad:** {error && <span>{error}</span>}
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/form)
+
+### Use Zod for validation
+Define form schema with Zod for type-safe validation.
+- **Do:** zodResolver with form schema
+- **Don't:** Manual validation logic
+- **Good:** zodResolver(formSchema)
+- **Bad:** validate: (values) => { if (!values.email) }
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/form)
+
+---
+
+## Select
+
+### Use Select for dropdowns
+Select component for option selection.
+- **Do:** Select for choosing from list
+- **Don't:** Native select element
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/select)
+
+### Structure Select properly
+Include Trigger Value Content and Items.
+- **Do:** Complete Select structure
+- **Don't:** Missing SelectValue or SelectContent
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/select)
+
+---
+
+## Command
+
+### Use Command for search
+Command component for searchable lists and palettes.
+- **Do:** Command for command palette search
+- **Don't:** Input with custom dropdown
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/command)
+
+### Group command items
+Use CommandGroup for categorized items.
+- **Do:** CommandGroup with heading for sections
+- **Don't:** Flat list without grouping
+- **Bad:** CommandList without groups
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/command)
+
+---
+
+## Table
+
+### Use Table for data display
+Table component for structured data.
+- **Do:** Table for tabular data display
+- **Don't:** Div grid for table-like layouts
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/table)
+
+### Include proper table structure
+Use TableHeader TableBody TableRow TableCell.
+- **Do:** Semantic table structure
+- **Don't:** Missing thead or tbody
+- **Bad:** Table without header
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/table)
+
+### Use DataTable for complex tables
+Combine Table with TanStack Table for features.
+- **Do:** DataTable pattern for sorting filtering pagination
+- **Don't:** Custom table implementation
+- **Good:** useReactTable + Table components
+- **Bad:** Custom sort filter pagination logic
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/data-table)
+
+---
+
+## Tabs
+
+### Use Tabs for content switching
+Tabs component for tabbed interfaces.
+- **Do:** Tabs for related content sections
+- **Don't:** Custom tab implementation
+- **Bad:** useState setTab(...)
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/tabs)
+
+### Set default tab value
+Specify defaultValue for initial tab.
+- **Do:** defaultValue on Tabs component
+- **Don't:** No default leaving first tab
+- **Bad:** Tabs without defaultValue
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/tabs)
+
+---
+
+## Accordion
+
+### Use Accordion for collapsible
+Accordion for expandable content sections.
+- **Do:** Accordion for FAQ settings panels
+- **Don't:** Custom collapse implementation
+- **Bad:** Collapsible with setOpen(!open)
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/accordion)
+
+### Choose accordion type
+Use type="single" or type="multiple" appropriately.
+- **Do:** type="single" for one open type="multiple" for many
+- **Don't:** Default type without consideration
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/accordion)
+
+---
+
+## Toast
+
+### Use Sonner for toasts
+Sonner integration for toast notifications.
+- **Do:** toast() from sonner for notifications
+- **Don't:** Custom toast implementation
+- **Good:** toast("Event created")
+- **Bad:** setShowToast(true)
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/sonner)
+
+### Add Toaster to layout
+Include Toaster component in root layout.
+- **Do:** <Toaster /> in app layout
+- **Don't:** Toaster in individual pages
+- **Good:** app/layout.tsx: <Toaster />
+- **Bad:** page.tsx: <Toaster />
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/sonner)
+
+### Use toast variants
+Apply toast.success toast.error for context.
+- **Do:** Semantic toast methods
+- **Don't:** Generic toast for all messages
+- **Good:** toast.success("Saved!") toast.error("Failed")
+- **Bad:** toast("Saved!") toast("Failed")
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/sonner)
+
+---
+
+## Popover
+
+### Use Popover for floating content
+Popover for dropdown menus and floating panels.
+- **Do:** Popover for contextual actions
+- **Don't:** Absolute positioned divs
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/popover)
+
+### Handle popover alignment
+Use align and side props for positioning.
+- **Do:** Explicit alignment configuration
+- **Don't:** Default alignment for all
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/popover)
+
+---
+
+## DropdownMenu
+
+### Use DropdownMenu for actions
+DropdownMenu for action lists and context menus.
+- **Do:** DropdownMenu for user menu actions
+- **Don't:** Popover for action lists
+- **Good:** DropdownMenu for menu actions
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/dropdown-menu)
+
+### Group menu items
+Use DropdownMenuGroup and DropdownMenuSeparator.
+- **Do:** Organized menu with separators
+- **Don't:** Flat list of items
+- **Bad:** DropdownMenuContent without organization
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/dropdown-menu)
+
+---
+
+## Tooltip
+
+### Use Tooltip for hints
+Tooltip for icon buttons and truncated text.
+- **Do:** Tooltip for additional context
+- **Don't:** Title attribute for tooltips
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/tooltip)
+
+### Add TooltipProvider
+Wrap app or section in TooltipProvider.
+- **Do:** TooltipProvider at app level
+- **Don't:** TooltipProvider per tooltip
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/tooltip)
+
+---
+
+## Skeleton
+
+### Use Skeleton for loading
+Skeleton component for loading placeholders.
+- **Do:** Skeleton matching content layout
+- **Don't:** Spinner for content loading
+- **Good:** Skeleton for card loading
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/skeleton)
+
+### Match skeleton dimensions
+Size skeleton to match loaded content.
+- **Do:** Skeleton same size as expected content
+- **Don't:** Generic skeleton size
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/skeleton)
+
+---
+
+## AlertDialog
+
+### Use AlertDialog for confirms
+AlertDialog for destructive action confirmation.
+- **Do:** AlertDialog for delete confirmations
+- **Don't:** Dialog for confirmations
+- **Good:** AlertDialog for delete confirmation
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/alert-dialog)
+
+### Include action buttons
+Use AlertDialogAction and AlertDialogCancel.
+- **Do:** Standard confirm/cancel pattern
+- **Don't:** Custom buttons in AlertDialog
+- **Good:** AlertDialogCancel AlertDialogAction
+- **Bad:** Custom Cancel Confirm
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/alert-dialog)
+
+---
+
+## Sidebar
+
+### Use Sidebar for navigation
+Sidebar component for app navigation.
+- **Do:** Sidebar for main app navigation
+- **Don't:** Custom sidebar implementation
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/sidebar)
+
+### Wrap in SidebarProvider
+Use SidebarProvider for sidebar state management.
+- **Do:** SidebarProvider at layout level
+- **Don't:** Sidebar without provider
+- **Bad:** Sidebar without provider
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/sidebar)
+
+### Use SidebarTrigger
+Include SidebarTrigger for mobile toggle.
+- **Do:** SidebarTrigger for responsive toggle
+- **Don't:** Custom toggle button
+- **Bad:** Button onClick={() => toggleSidebar()}
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/sidebar)
+
+---
+
+## Chart
+
+### Use Chart for data viz
+Chart component with Recharts integration.
+- **Do:** Chart component for dashboards
+- **Don't:** Direct Recharts without wrapper
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/chart)
+
+### Define chart config
+Create chartConfig for consistent theming.
+- **Do:** chartConfig with color definitions
+- **Don't:** Inline colors in charts
+- **Good:** "{ desktop: { label: \"Desktop\", color: \"#2563eb\" } }"
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/chart)
+
+### Use ChartTooltip
+Apply ChartTooltip for interactive charts.
+- **Do:** ChartTooltip with ChartTooltipContent
+- **Don't:** Recharts Tooltip directly
+- **Good:** ChartTooltip from shadcn
+- **Bad:** Tooltip from recharts
+- **Severity:** Low — [Docs](https://ui.shadcn.com/docs/components/chart)
+
+---
+
+## Blocks
+
+### Use blocks for scaffolding
+Start from shadcn blocks for common layouts.
+- **Do:** npx shadcn@latest add dashboard-01
+- **Don't:** Build dashboard from scratch
+- **Good:** npx shadcn@latest add login-01
+- **Bad:** Custom login page from scratch
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/blocks)
+
+### Customize block components
+Modify copied block code to fit needs.
+- **Do:** Edit block files after installation
+- **Don't:** Use blocks without modification when needed
+- **Good:** Customize dashboard-01 layout
+- **Bad:** Use dashboard-01 as-is when customization needed
+- **Severity:** Low — [Docs](https://ui.shadcn.com/blocks)
+
+---
+
+## A11y
+
+### Use semantic components
+Shadcn components have built-in ARIA.
+- **Do:** Rely on component accessibility
+- **Don't:** Override ARIA attributes unnecessarily
+- **Good:** Button has button role
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Maintain focus management
+Dialog Sheet handle focus automatically.
+- **Do:** Let components manage focus
+- **Don't:** Custom focus handling
+- **Good:** Dialog traps focus
+- **Bad:** document.querySelector().focus()
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/dialog)
+
+### Provide labels
+Use FormLabel and aria-label appropriately.
+- **Do:** FormLabel for form inputs
+- **Don't:** Placeholder as only label
+- **Good:** FormLabel + Input
+- **Bad:** Input placeholder only
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/form)
+
+---
+
+## Performance
+
+### Import components individually
+Import only needed components.
+- **Do:** Named imports from component files
+- **Don't:** Import all from index
+- **Good:** `import { Button } from "@/components/ui/button"`
+- **Bad:** import { Button Card Dialog } from "@/components/ui"
+- **Severity:** Medium
+
+### Lazy load dialogs
+Dynamic import for heavy dialog content.
+- **Do:** React.lazy for dialog content
+- **Don't:** Import all dialogs upfront
+- **Good:** const HeavyContent = lazy(() => import('./Heavy'))
+- **Bad:** import HeavyContent from './Heavy'
+- **Severity:** Medium
+
+---
+
+## Customization
+
+### Extend variants with cva
+Add new variants using class-variance-authority.
+- **Do:** Extend buttonVariants for new styles
+- **Don't:** Inline classes for variants
+- **Good:** "variants: { size: { xl: \"h-14 px-8\" } }"
+- **Bad:** className="h-14 px-8"
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Create custom components
+Build new components following shadcn patterns.
+- **Do:** Use cn() and cva for custom components
+- **Don't:** Different patterns for custom
+- **Good:** const Custom = ({ className }) =>
+- **Bad:** const Custom = ({ style }) =>
+- **Severity:** Medium
+
+---
+
+## Patterns
+
+### Use asChild for composition
+asChild prop for component composition.
+- **Do:** Slot pattern with asChild
+- **Don't:** Wrapper divs for composition
+- **Severity:** Medium — [Docs](https://ui.shadcn.com/docs/components/button)
+
+### Combine with React Hook Form
+Form + useForm for complete forms.
+- **Do:** RHF Controller with shadcn inputs
+- **Don't:** Custom form state management
+- **Bad:** useState setEmail(e.target.value)
+- **Severity:** High — [Docs](https://ui.shadcn.com/docs/components/form)

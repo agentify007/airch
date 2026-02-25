@@ -56,6 +56,11 @@ function copyCursorBundle(targetDir: string, projectType: ProjectType): void {
     fs.rmSync(stacksDir, { recursive: true });
   }
 
+  const uiStackDir = path.join(cursorDir, 'rules', 'ui-stack');
+  if (fs.existsSync(uiStackDir)) {
+    fs.rmSync(uiStackDir, { recursive: true });
+  }
+
   if (projectType !== 'unknown') {
     const stackSrc = path.join(bundleDir, 'rules', 'stacks', `${projectType}.mdc`);
     const stackDest = path.join(cursorDir, 'rules', 'project-stack.mdc');
@@ -81,6 +86,17 @@ When using the **ui-ux-pro-max** skill, use the **${skillStack}** stack by defau
 - Stack: \`${skillStack}\`
 `;
   fs.writeFileSync(path.join(rulesDir, 'ui-stack.mdc'), content, 'utf-8');
+}
+
+/** Copies the active stack's guideline file from bundle to .cursor/rules/ui-stack/ when it exists. */
+function copyUiStackGuidelines(cursorDir: string, skillStack: string): void {
+  const bundleDir = getCursorBundleDir();
+  const srcFile = path.join(bundleDir, 'rules', 'ui-stack', `${skillStack}.mdc`);
+  if (!fs.existsSync(srcFile)) return;
+  const destDir = path.join(cursorDir, 'rules', 'ui-stack');
+  fs.mkdirSync(destDir, { recursive: true });
+  const destFile = path.join(destDir, `${skillStack}.mdc`);
+  fs.copyFileSync(srcFile, destFile);
 }
 
 function question(rl: readline.Interface, prompt: string, defaultValue: string): Promise<string> {
@@ -121,6 +137,7 @@ function runInit(targetPath: string, projectName: string): void {
   if (uiStackRaw !== null) {
     const skillStack = mapToSkillStack(uiStackRaw);
     writeUiStackRule(cursorDir, skillStack);
+    copyUiStackGuidelines(cursorDir, skillStack);
     console.log(chalk.green('  ✓ Wrote .cursor/rules/ui-stack.mdc (UI stack: ' + skillStack + ')'));
   }
 

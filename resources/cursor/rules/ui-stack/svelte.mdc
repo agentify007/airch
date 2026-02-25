@@ -1,0 +1,466 @@
+---
+description: Svelte stack guidelines for ui-ux-pro-max (project-specific)
+alwaysApply: false
+---
+
+# Svelte — Stack Guidelines
+
+Apply these guidelines when building or reviewing UI with Svelte (Svelte 5 runes where noted). Source: [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) stacks data.
+
+---
+
+## Reactivity
+
+### Use $: for reactive statements
+Automatic dependency tracking.
+- **Do:** $: for derived values
+- **Don't:** Manual recalculation
+- **Good:** `$: doubled = count * 2`
+- **Bad:** let doubled; count && (doubled = count * 2)
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/svelte-components#script-3-$-marks-a-statement-as-reactive)
+
+### Trigger reactivity with assignment
+Svelte tracks assignments not mutations.
+- **Do:** Reassign arrays/objects to trigger update
+- **Don't:** Mutate without reassignment
+- **Good:** `items = [...items, newItem]`
+- **Bad:** items.push(newItem)
+- **Severity:** High — [Docs](https://svelte.dev/docs/svelte-components#script-2-assignments-are-reactive)
+
+### Use $state in Svelte 5
+Runes for explicit reactivity.
+- **Do:** let count = $state(0)
+- **Don't:** Implicit reactivity in Svelte 5
+- **Good:** `let count = $state(0)`
+- **Bad:** let count = 0 (Svelte 5)
+- **Severity:** Medium — [Docs](https://svelte.dev/blog/runes)
+
+### Use $derived for computed values
+$derived replaces $: in Svelte 5.
+- **Do:** let doubled = $derived(count * 2)
+- **Don't:** $: in Svelte 5
+- **Good:** `let doubled = $derived(count * 2)`
+- **Bad:** $: doubled = count * 2 (Svelte 5)
+- **Severity:** Medium
+
+### Use $effect for side effects
+$effect replaces $: side effects.
+- **Do:** Use $effect for subscriptions
+- **Don't:** $: for side effects in Svelte 5
+- **Good:** `$effect(() => console.log(count))`
+- **Bad:** $: console.log(count) (Svelte 5)
+- **Severity:** Medium
+
+---
+
+## Props
+
+### Export let for props
+Declare props with export let.
+- **Do:** export let propName
+- **Don't:** Props without export
+- **Good:** `export let count = 0`
+- **Bad:** let count = 0
+- **Severity:** High — [Docs](https://svelte.dev/docs/svelte-components#script-1-export-creates-a-component-prop)
+
+### Use $props in Svelte 5
+$props rune for prop access.
+- **Do:** let { name } = $props()
+- **Don't:** export let in Svelte 5
+- **Good:** "let { name, age = 0 } = $props()"
+- **Bad:** export let name; export let age = 0
+- **Severity:** Medium
+
+### Provide default values
+Default props with assignment.
+- **Do:** export let count = 0
+- **Don't:** Required props without defaults
+- **Good:** `export let count = 0`
+- **Bad:** export let count
+- **Severity:** Low
+
+### Use spread props
+Pass through unknown props.
+- **Do:** {...$$restProps} on elements
+- **Don't:** Manual prop forwarding
+- **Severity:** Low — [Docs](https://svelte.dev/docs/basic-markup#attributes-and-props)
+
+---
+
+## Bindings
+
+### Use bind: for two-way binding
+Simplified input handling.
+- **Do:** bind:value for inputs
+- **Don't:** on:input with manual update
+- **Severity:** Low — [Docs](https://svelte.dev/docs/element-directives#bind-property)
+
+### Bind to DOM elements
+Reference DOM nodes.
+- **Do:** bind:this for element reference
+- **Don't:** querySelector in onMount
+- **Bad:** onMount(() => el = document.querySelector())
+- **Severity:** Medium
+
+### Use bind:group for radios/checkboxes
+Simplified group handling.
+- **Do:** bind:group for radio/checkbox groups
+- **Don't:** Manual checked handling
+- **Severity:** Low
+
+---
+
+## Events
+
+### Use on: for event handlers
+Event directive syntax.
+- **Do:** on:click={handler}
+- **Don't:** addEventListener in onMount
+- **Bad:** onMount(() => btn.addEventListener())
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/element-directives#on-eventname)
+
+### Forward events with on:event
+Pass events to parent.
+- **Do:** on:click without handler (forward)
+- **Don't:** createEventDispatcher for DOM events
+- **Severity:** Low
+
+### Use createEventDispatcher
+Custom component events.
+- **Do:** dispatch for custom events
+- **Don't:** on:event for custom events (use in parent)
+- **Good:** "dispatch('save', { data })"
+- **Bad:** on:save without dispatch
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/svelte#createeventdispatcher)
+
+---
+
+## Lifecycle
+
+### Use onMount for initialization
+Run code after component mounts.
+- **Do:** onMount for setup and data fetching
+- **Don't:** Code in script body for side effects
+- **Good:** onMount(() => fetchData())
+- **Bad:** fetchData() in script body
+- **Severity:** High — [Docs](https://svelte.dev/docs/svelte#onmount)
+
+### Return cleanup from onMount
+Automatic cleanup on destroy.
+- **Do:** Return function from onMount
+- **Don't:** Separate onDestroy for paired cleanup
+- **Good:** onMount(() => { sub(); return unsub })
+- **Bad:** onMount(sub); onDestroy(unsub)
+- **Severity:** Medium
+
+### Use onDestroy sparingly
+Only when onMount cleanup not possible.
+- **Do:** onDestroy for non-mount cleanup
+- **Don't:** onDestroy for mount-related cleanup
+- **Good:** onDestroy for store unsubscribe
+- **Bad:** onDestroy(() => clearInterval(id))
+- **Severity:** Low
+
+### Avoid beforeUpdate/afterUpdate
+Usually not needed.
+- **Do:** Reactive statements instead
+- **Don't:** beforeUpdate for derived state
+- **Good:** $: if (x) doSomething()
+- **Bad:** beforeUpdate(() => doSomething())
+- **Severity:** Low
+
+---
+
+## Stores
+
+### Use writable for mutable state
+Basic reactive store.
+- **Do:** writable for shared mutable state
+- **Don't:** Local variables for shared state
+- **Good:** `const count = writable(0)`
+- **Bad:** let count = 0 in module
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/svelte-store#writable)
+
+### Use readable for read-only state
+External data sources.
+- **Do:** readable for derived/external data
+- **Don't:** writable for read-only data
+- **Good:** "readable(0, set => interval(set))"
+- **Bad:** writable(0) for timer
+- **Severity:** Low — [Docs](https://svelte.dev/docs/svelte-store#readable)
+
+### Use derived for computed stores
+Combine or transform stores.
+- **Do:** derived for computed values
+- **Don't:** Manual subscription for derived
+- **Good:** "derived(count, $c => $c * 2)"
+- **Bad:** count.subscribe(c => doubled = c * 2)
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/svelte-store#derived)
+
+### Use $ prefix for auto-subscription
+Automatic subscribe/unsubscribe.
+- **Do:** $storeName in components
+- **Don't:** Manual subscription
+- **Good:** `{$count}`
+- **Bad:** count.subscribe(c => value = c)
+- **Severity:** High
+
+### Clean up custom subscriptions
+Unsubscribe when component destroys.
+- **Do:** Return unsubscribe from onMount
+- **Don't:** Leave subscriptions open
+- **Good:** onMount(() => store.subscribe(fn)) with return
+- **Bad:** store.subscribe(fn) in script
+- **Severity:** High
+
+---
+
+## Slots
+
+### Use slots for composition
+Content projection.
+- **Do:** <slot> for flexible content
+- **Don't:** Props for all content
+- **Good:** <slot /> with Default fallback
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/special-elements#slot)
+
+### Name slots for multiple areas
+Multiple content areas.
+- **Do:** <slot name="..."> for named slots
+- **Don't:** Single slot for complex layouts
+- **Severity:** Low
+
+### Check slot content with $$slots
+Conditional slot rendering.
+- **Do:** $$slots.name for conditional rendering
+- **Don't:** Always render slot wrapper
+- **Good:** "{#if $$slots.footer}<slot name=\"footer\" />{/if}"
+- **Bad:** Always rendering slot
+- **Severity:** Low
+
+---
+
+## Styling
+
+### Use scoped styles by default
+Styles scoped to component.
+- **Do:** <style> for component styles
+- **Don't:** Global styles for component
+- **Good:** :global() only when needed
+- **Bad:** all global
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/svelte-components#style)
+
+### Use :global() sparingly
+Escape scoping when needed.
+- **Do:** :global for third-party styling
+- **Don't:** Global for all styles
+- **Good:** :global(.external-lib)
+- **Bad:** Styles without scoping
+- **Severity:** Medium
+
+### Use CSS variables for theming
+Dynamic styling.
+- **Do:** CSS custom properties
+- **Don't:** Inline styles for themes
+- **Good:** "style=\"--color: {color}\""
+- **Bad:** "style=\"color: {color}\""
+- **Severity:** Low
+
+---
+
+## Transitions
+
+### Use built-in transitions
+Svelte transition directives.
+- **Do:** transition:fade for simple effects
+- **Don't:** Manual CSS transitions
+- **Severity:** Low — [Docs](https://svelte.dev/docs/element-directives#transition-fn)
+
+### Use in: and out: separately
+Different enter/exit animations.
+- **Do:** in:fly out:fade for asymmetric
+- **Don't:** Same transition for both
+- **Severity:** Low
+
+### Add local modifier
+Prevent ancestor trigger.
+- **Do:** transition:fade|local
+- **Don't:** Global transitions for lists
+- **Severity:** Medium
+
+---
+
+## Actions
+
+### Use actions for DOM behavior
+Reusable DOM logic.
+- **Do:** use:action for DOM enhancements
+- **Don't:** onMount for each usage
+- **Good:** use:clickOutside
+- **Bad:** onMount(() => setupClickOutside(el))
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/element-directives#use-action)
+
+### Return update and destroy
+Lifecycle methods for actions.
+- **Do:** Return { update, destroy }
+- **Don't:** Only initial setup
+- **Good:** "return { update(params) {}, destroy() {} }"
+- **Bad:** return destroy only
+- **Severity:** Medium
+
+### Pass parameters to actions
+Configure action behavior.
+- **Do:** use:action={params}
+- **Don't:** Hardcoded action behavior
+- **Severity:** Low
+
+---
+
+## Logic
+
+### Use {#if} for conditionals
+Template conditionals.
+- **Do:** {#if} {:else if} {:else}
+- **Don't:** Ternary in expressions for complex
+- **Good:** {#if cond}...{:else}...{/if}
+- **Bad:** {cond ? a : b} for complex
+- **Severity:** Low — [Docs](https://svelte.dev/docs/logic-blocks#if)
+
+### Use {#each} for lists
+List rendering.
+- **Do:** {#each} with key
+- **Don't:** Map in expression
+- **Good:** `{#each items as item (item.id)}`
+- **Bad:** {items.map(i => ...)}
+- **Severity:** Medium
+
+### Always use keys in {#each}
+Proper list reconciliation.
+- **Do:** (item.id) for unique key
+- **Don't:** Index as key or no key
+- **Good:** {#each items as item (item.id)}
+- **Bad:** "{#each items as item, i (i)}"
+- **Severity:** High
+
+### Use {#await} for promises
+Handle async states.
+- **Do:** {#await} for loading/error states
+- **Don't:** Manual promise handling
+- **Good:** {#await promise}...{:then}...{:catch}
+- **Bad:** {#if loading}...{#if error}
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/logic-blocks#await)
+
+---
+
+## SvelteKit
+
+### Use +page.svelte for routes
+File-based routing.
+- **Do:** +page.svelte for route components
+- **Don't:** Custom routing setup
+- **Good:** routes/about/+page.svelte
+- **Bad:** routes/About.svelte
+- **Severity:** Medium — [Docs](https://kit.svelte.dev/docs/routing)
+
+### Use +page.js for data loading
+Load data before render.
+- **Do:** load function in +page.js
+- **Don't:** onMount for data fetching
+- **Good:** export function load() {}
+- **Bad:** onMount(() => fetchData())
+- **Severity:** High — [Docs](https://kit.svelte.dev/docs/load)
+
+### Use +page.server.js for server-only
+Server-side data loading.
+- **Do:** +page.server.js for sensitive data
+- **Don't:** +page.js for API keys
+- **Good:** +page.server.js with DB access
+- **Bad:** +page.js with DB access
+- **Severity:** High
+
+### Use form actions
+Server-side form handling.
+- **Do:** +page.server.js actions
+- **Don't:** API routes for forms
+- **Good:** export const actions = { default }
+- **Bad:** fetch('/api/submit')
+- **Severity:** Medium — [Docs](https://kit.svelte.dev/docs/form-actions)
+
+### Use $app/stores for app state
+$page $navigating $updated.
+- **Do:** $page for current page data
+- **Don't:** Manual URL parsing
+- **Good:** import { page } from '$app/stores'
+- **Bad:** window.location.pathname
+- **Severity:** Medium — [Docs](https://kit.svelte.dev/docs/modules#$app-stores)
+
+---
+
+## Performance
+
+### Use {#key} for forced re-render
+Reset component state.
+- **Do:** {#key id} for fresh instance
+- **Don't:** Manual destroy/create
+- **Good:** {#key item.id} ... {/key}
+- **Bad:** on:change={() => component = null}
+- **Severity:** Low — [Docs](https://svelte.dev/docs/logic-blocks#key)
+
+### Avoid unnecessary reactivity
+Not everything needs $:.
+- **Do:** $: only for side effects
+- **Don't:** $: for simple assignments
+- **Good:** $: if (x) console.log(x)
+- **Bad:** $: y = x (when y = x works)
+- **Severity:** Low
+
+### Use immutable compiler option
+Skip equality checks.
+- **Do:** immutable: true for large lists
+- **Don't:** Default for all components
+- **Severity:** Low
+
+---
+
+## TypeScript
+
+### Use lang="ts" in script
+TypeScript support.
+- **Do:** <script lang="ts">
+- **Don't:** JavaScript for typed projects
+- **Bad:** <script> with JSDoc only
+- **Severity:** Medium — [Docs](https://svelte.dev/docs/typescript)
+
+### Type props with interface
+Explicit prop types.
+- **Do:** interface $$Props for types
+- **Don't:** Untyped props
+- **Good:** interface $$Props { name: string }
+- **Bad:** export let name
+- **Severity:** Medium
+
+### Type events with createEventDispatcher
+Type-safe events.
+- **Do:** createEventDispatcher<EventMap>()
+- **Don't:** Untyped dispatch
+- **Good:** createEventDispatcher<{ save: Data }>()
+- **Bad:** createEventDispatcher()
+- **Severity:** Medium
+
+---
+
+## Accessibility
+
+### Use semantic elements
+Proper HTML in templates.
+- **Do:** button nav main appropriately
+- **Don't:** div for everything
+- **Severity:** High
+
+### Add aria to dynamic content
+Accessible state changes.
+- **Do:** aria-live for updates
+- **Don't:** Silent dynamic updates
+- **Good:** (element with aria-live) {message}
+- **Bad:** {message} with no live region
+- **Severity:** Medium

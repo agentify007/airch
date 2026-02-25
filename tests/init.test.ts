@@ -95,6 +95,57 @@ describe('init command', () => {
     expect(content).toContain('ui-ux-pro-max');
   });
 
+  it('copies .cursor/rules/ui-stack/html-tailwind.mdc when Tailwind detected', () => {
+    fs.writeFileSync(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({ name: 'my-app', dependencies: { tailwindcss: '^3.0.0' } }, null, 2),
+      'utf-8'
+    );
+    execSync(`node "${binPath}" init "${tmpDir}" --name MyApp`, {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+
+    const guidelinesPath = path.join(tmpDir, '.cursor', 'rules', 'ui-stack', 'html-tailwind.mdc');
+    expect(fs.existsSync(guidelinesPath)).toBe(true);
+    const bundlePath = path.join(repoRoot, 'resources', 'cursor', 'rules', 'ui-stack', 'html-tailwind.mdc');
+    const guidelines = fs.readFileSync(guidelinesPath, 'utf-8');
+    const bundle = fs.readFileSync(bundlePath, 'utf-8');
+    expect(guidelines).toBe(bundle);
+    expect(fs.readdirSync(path.join(tmpDir, '.cursor', 'rules', 'ui-stack'))).toEqual(['html-tailwind.mdc']);
+  });
+
+  it('copies .cursor/rules/ui-stack/nextjs.mdc when Next detected', () => {
+    fs.writeFileSync(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({ name: 'my-app', dependencies: { next: '14.0.0' } }, null, 2),
+      'utf-8'
+    );
+    execSync(`node "${binPath}" init "${tmpDir}" --name MyApp`, {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+
+    const guidelinesPath = path.join(tmpDir, '.cursor', 'rules', 'ui-stack', 'nextjs.mdc');
+    expect(fs.existsSync(guidelinesPath)).toBe(true);
+    expect(fs.readdirSync(path.join(tmpDir, '.cursor', 'rules', 'ui-stack'))).toEqual(['nextjs.mdc']);
+  });
+
+  it('does not create .cursor/rules/ui-stack/ when no UI stack detected', () => {
+    fs.writeFileSync(
+      path.join(tmpDir, 'package.json'),
+      JSON.stringify({ name: 'my-app', dependencies: { lodash: '^4.0.0' } }, null, 2),
+      'utf-8'
+    );
+    execSync(`node "${binPath}" init "${tmpDir}" --name MyApp`, {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+
+    const uiStackDir = path.join(tmpDir, '.cursor', 'rules', 'ui-stack');
+    expect(fs.existsSync(uiStackDir)).toBe(false);
+  });
+
   it('when run inside airch repo, creates everything in airch-workspace/', () => {
     const fakeAirchRoot = fs.mkdtempSync(path.join(process.cwd(), 'tmp-airch-repo-'));
     try {

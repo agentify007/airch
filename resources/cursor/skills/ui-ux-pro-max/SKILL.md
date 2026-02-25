@@ -11,7 +11,7 @@ description: "UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairing
 
 ## Airch / project-specific
 
-When in an airch project, read `.cursor/rules/ui-stack.mdc` if present. If it specifies a stack (e.g. `html-tailwind`), use that stack’s guidance from this skill for all UI/UX work. For Symfony or Laravel projects using Tailwind, use the **html-tailwind** (Tailwind-focused) sections and the Available Stacks table below. If no ui-stack file exists, default to `html-tailwind` for web projects unless the user specifies otherwise.
+When in an airch project, read `.cursor/rules/ui-stack.mdc` if present. If it specifies a stack (e.g. `html-tailwind`), use that stack’s guidance from this skill for all UI/UX work. **Also read `.cursor/rules/ui-stack/<stack-id>.mdc` if that file exists** (e.g. `.cursor/rules/ui-stack/html-tailwind.mdc`); it contains stack-specific guidelines (Do/Don’t, Code Good/Bad, categories). Apply those guidelines when designing or implementing UI. If the file is absent, use only the **Available Stacks** table and the rest of this skill. For Symfony or Laravel projects using Tailwind, use the **html-tailwind** (Tailwind-focused) sections and the Available Stacks table below. If no ui-stack file exists, default to `html-tailwind` for web projects unless the user specifies otherwise.
 
 ---
 
@@ -31,9 +31,10 @@ Reference these guidelines when:
 When the user requests UI/UX work (design, build, create, implement, review, fix, improve):
 
 1. **Analyze requirements** — Product type (SaaS, e-commerce, dashboard, etc.), style keywords (minimal, dark mode, etc.), industry, and **stack**. For this project’s stack, check `.cursor/rules/ui-stack.mdc` if present; otherwise default to `html-tailwind` for web.
-2. **Apply the rule categories below** — Use the priority order (Accessibility → Touch & Interaction → … → Charts). Apply the Quick Reference rules and the Common Rules for Professional UI.
-3. **Use stack-specific guidance** — Consult the **Available Stacks** table and focus on the row that matches the project’s stack (e.g. html-tailwind for Tailwind, Symfony+Laravel with Tailwind).
-4. **Verify before delivery** — Use the Pre-Delivery Checklist at the end.
+2. **Load stack-specific guidelines** — If `.cursor/rules/ui-stack/<stack-id>.mdc` exists (e.g. `ui-stack/html-tailwind.mdc`), read it and apply its guidelines (styling, Do/Don’t, code examples, categories). If the file is absent, rely on the **Available Stacks** table and the rules below.
+3. **Apply the rule categories below** — Use the priority order (Accessibility → Touch & Interaction → … → Charts). Apply the Quick Reference rules and the Common Rules for Professional UI.
+4. **Use stack-specific guidance** — Consult the **Available Stacks** table and focus on the row that matches the project’s stack (e.g. html-tailwind for Tailwind, Symfony+Laravel with Tailwind).
+5. **Verify before delivery** — Use the Pre-Delivery Checklist at the end.
 
 No CLI or Python is required; apply the guidelines in this document directly.
 
