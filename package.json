@@ -10,7 +10,8 @@
     "build": "tsc",
     "test": "vitest run",
     "lint": "oxlint src/ tests/",
-    "start": "node bin/airch.js"
+    "start": "node bin/airch.js",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "chalk": "^5.3.0",
@@ -26,5 +27,11 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "files": ["dist", "bin", "templates", "resources", "README.md", "LICENSE"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agentify007/airch.git"
   }
 }

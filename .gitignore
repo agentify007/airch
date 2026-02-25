@@ -1,3 +1,6 @@
+# Pack artifact (npm pack)
+*.tgz
+
 # Working LTM/STM at repo root (templates in templates/ are tracked)
 /implementation_plan.md
 /implementation_state.md

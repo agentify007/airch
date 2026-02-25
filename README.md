@@ -34,15 +34,29 @@ airch init [path]          # or give a path
 airch init --workspace <path> --name <name>
 ```
 
-### Install from source (no npm publish yet)
+### Install from source (first release / personal projects)
 
-If the package isn’t on npm yet:
+You can install airch without publishing to npm:
+
+**From a tarball** (e.g. after downloading a [release](https://github.com/agentify007/airch/releases) artifact):
 
 ```bash
-git clone <this-repo-url>
+npm install -g ./airch-0.1.0.tgz
+```
+
+**From git** (the `prepare` script runs the build on install):
+
+```bash
+npm install -g git+https://github.com/agentify007/airch.git
+```
+
+**From a local clone:**
+
+```bash
+git clone https://github.com/agentify007/airch.git
 cd airch
-pnpm run build
-pnpm link
+npm run build
+npm link
 # then in any project:
 airch onboard
 ```
