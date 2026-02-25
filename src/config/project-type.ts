@@ -4,7 +4,12 @@ import * as path from 'node:path';
 export type ProjectType = 'symfony' | 'laravel' | 'nodejs' | 'java' | 'unknown';
 
 /**
- * Detects the project type from the given directory (composer.json, package.json, pom.xml, build.gradle).
+ * Detects the project type from the given directory.
+ * Order (optimal: framework-specific first, then language/runtime):
+ * 1. composer.json — require or require-dev: symfony/framework-bundle → symfony, laravel/framework → laravel
+ * 2. package.json → nodejs
+ * 3. pom.xml / build.gradle(.kts) → java
+ * 4. otherwise → unknown
  */
 export function detectProjectType(dir: string): ProjectType {
   const resolved = path.resolve(dir);
@@ -13,10 +18,15 @@ export function detectProjectType(dir: string): ProjectType {
   if (fs.existsSync(composerPath)) {
     try {
       const raw = fs.readFileSync(composerPath, 'utf-8');
-      const data = JSON.parse(raw) as { require?: Record<string, string> };
+      const data = JSON.parse(raw) as {
+        require?: Record<string, string>;
+        'require-dev'?: Record<string, string>;
+      };
       const require = data?.require ?? {};
-      if (typeof require['symfony/framework-bundle'] === 'string') return 'symfony';
-      if (typeof require['laravel/framework'] === 'string') return 'laravel';
+      const requireDev = data?.['require-dev'] ?? {};
+      const allDeps = { ...require, ...requireDev };
+      if (typeof allDeps['symfony/framework-bundle'] === 'string') return 'symfony';
+      if (typeof allDeps['laravel/framework'] === 'string') return 'laravel';
     } catch {
       // fall through
     }

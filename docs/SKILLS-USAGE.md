@@ -287,6 +287,6 @@ In Cursor you typically run **one issue at a time**: use generate-plan with the 
   - **skills/** — all skills listed in the Quick reference above
   - **agents/** — verifier, test-runner, workflow-diagram
   - **rules/** — development-workflow and other rules
-  - **rules/stacks/** — when project type is detected (e.g. Node, Java, Laravel, Symfony), the matching stack rule is copied as `rules/project-stack.mdc`
+  - **rules/** — development-workflow and other rules; when project type is detected (e.g. Node, Java, Laravel, Symfony), **only** the matching stack rule is copied as `rules/project-stack.mdc` (other stack files are not copied)
 
 To add a **new** skill for all users, add it under `resources/cursor/skills/<skill-name>/SKILL.md` and re-run init in target projects (or copy the folder into `.cursor/skills/`).

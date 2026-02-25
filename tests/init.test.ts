@@ -60,10 +60,21 @@ describe('init command', () => {
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'development-workflow.mdc'))).toBe(true);
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'skills', 'generate-plan', 'SKILL.md'))).toBe(true);
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'agents', 'verifier.md'))).toBe(true);
-    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'stacks', 'nodejs.mdc'))).toBe(true);
+    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'stacks'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'project-stack.mdc'))).toBe(true);
     const projectStack = fs.readFileSync(path.join(tmpDir, '.cursor', 'rules', 'project-stack.mdc'), 'utf-8');
     expect(projectStack).toContain('Node.js');
+  });
+
+  it('does not copy rules/stacks or project-stack.mdc when project type is unknown', () => {
+    execSync(`node "${binPath}" init "${tmpDir}" --name UnknownProj`, {
+      cwd: repoRoot,
+      stdio: 'pipe',
+    });
+
+    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'stacks'))).toBe(false);
+    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'project-stack.mdc'))).toBe(false);
+    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'development-workflow.mdc'))).toBe(true);
   });
 
   it('writes .cursor/rules/ui-stack.mdc when Tailwind detected in package.json', () => {

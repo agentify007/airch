@@ -51,6 +51,11 @@ function copyCursorBundle(targetDir: string, projectType: ProjectType): void {
   fs.mkdirSync(cursorDir, { recursive: true });
   copyDirContents(bundleDir, cursorDir);
 
+  const stacksDir = path.join(cursorDir, 'rules', 'stacks');
+  if (fs.existsSync(stacksDir)) {
+    fs.rmSync(stacksDir, { recursive: true });
+  }
+
   if (projectType !== 'unknown') {
     const stackSrc = path.join(bundleDir, 'rules', 'stacks', `${projectType}.mdc`);
     const stackDest = path.join(cursorDir, 'rules', 'project-stack.mdc');
